@@ -1,3 +1,4 @@
+
 import React from 'react';
 import {
   ScatterChart,
@@ -44,19 +45,19 @@ const RFMScatterChart: React.FC = () => {
       }
 
       // Calculate Churn Risk based on Recency
-      let churnRisk = 'Low';
+      let churnRisk = '낮음';
       let churnColor = 'text-green-500';
       if (data.recency > 21) {
-        churnRisk = 'Very High (>80%)';
+        churnRisk = '매우 높음 (>80%)';
         churnColor = 'text-red-600';
       } else if (data.recency > 14) {
-        churnRisk = 'High (>50%)';
+        churnRisk = '높음 (>50%)';
         churnColor = 'text-red-500';
       } else if (data.recency > 7) {
-        churnRisk = 'Medium (20-50%)';
+        churnRisk = '보통 (20-50%)';
         churnColor = 'text-yellow-500';
       } else {
-        churnRisk = 'Low (<5%)';
+        churnRisk = '낮음 (<5%)';
         churnColor = 'text-green-500';
       }
 
@@ -82,7 +83,7 @@ const RFMScatterChart: React.FC = () => {
                     </div>
                 </div>
                 <div className="text-right">
-                     <span className="block text-[10px] text-gray-500 uppercase tracking-wider mb-0.5">Engage Score</span>
+                     <span className="block text-[10px] text-gray-500 uppercase tracking-wider mb-0.5">참여 점수</span>
                      <div className="flex items-center justify-end gap-2">
                         <span className="text-white font-mono font-bold text-sm">{engagementScore}/100</span>
                      </div>
@@ -95,11 +96,11 @@ const RFMScatterChart: React.FC = () => {
             {/* Metrics Grid */}
             <div className="grid grid-cols-2 gap-2 mb-3">
                  <div className="bg-[#1f1f1f] p-2.5 rounded border border-gray-800">
-                     <span className="text-[10px] text-gray-500 uppercase block mb-1">Recency (미접속)</span>
+                     <span className="text-[10px] text-gray-500 uppercase block mb-1">최근성 (미접속일)</span>
                      <span className="text-white font-mono text-sm">{data.recency}일</span>
                  </div>
                  <div className="bg-[#1f1f1f] p-2.5 rounded border border-gray-800">
-                     <span className="text-[10px] text-gray-500 uppercase block mb-1">Frequency (주간)</span>
+                     <span className="text-[10px] text-gray-500 uppercase block mb-1">빈도 (주간)</span>
                      <span className="text-white font-mono text-sm">{data.frequency}회</span>
                  </div>
                  <div className="bg-[#1f1f1f] p-2.5 rounded border border-gray-800">
@@ -107,7 +108,7 @@ const RFMScatterChart: React.FC = () => {
                      <span className="text-green-400 font-mono text-sm font-bold">${data.monetary}</span>
                  </div>
                  <div className="bg-[#1f1f1f] p-2.5 rounded border border-gray-800">
-                     <span className="text-[10px] text-gray-500 uppercase block mb-1">Churn Risk</span>
+                     <span className="text-[10px] text-gray-500 uppercase block mb-1">이탈 위험</span>
                      <span className={`font-mono text-sm font-bold ${churnColor}`}>{churnRisk}</span>
                  </div>
             </div>
@@ -116,7 +117,7 @@ const RFMScatterChart: React.FC = () => {
             <div className="bg-blue-900/10 border border-blue-900/30 p-3 rounded-lg flex items-start gap-2.5">
                 <span className="text-blue-400 text-sm mt-0.5">⚡</span>
                 <div>
-                    <span className="text-[10px] text-blue-400 uppercase tracking-wide block mb-0.5 font-semibold">Recommended Action</span>
+                    <span className="text-[10px] text-blue-400 uppercase tracking-wide block mb-0.5 font-semibold">추천 조치 (Recommended Action)</span>
                     <span className="text-xs text-blue-100 leading-snug block">{action}</span>
                 </div>
             </div>

@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Target, Link, Bell, Crown, Zap, AlertOctagon, Moon, ArrowRight } from 'lucide-react';
 
@@ -53,14 +54,14 @@ const RFMSegmentCard: React.FC<{
     
     <div className="space-y-4 flex-1">
       <div className="bg-[#1f1f1f] p-3 rounded border border-gray-800">
-        <span className="block text-xs text-gray-400 uppercase tracking-wider mb-1">Core Strategy</span>
+        <span className="block text-xs text-gray-400 uppercase tracking-wider mb-1">핵심 전략 (Core Strategy)</span>
         <span className="text-white font-semibold text-sm">{strategy}</span>
       </div>
       
       <div>
         <div className="flex items-center gap-2 mb-1">
             <ArrowRight size={12} className={color} />
-            <span className="text-xs font-bold text-gray-300">Targeted Content (혜택)</span>
+            <span className="text-xs font-bold text-gray-300">타겟 콘텐츠 (혜택)</span>
         </div>
         <p className="text-sm text-gray-400 pl-5 leading-relaxed">{content}</p>
       </div>
@@ -68,7 +69,7 @@ const RFMSegmentCard: React.FC<{
       <div>
         <div className="flex items-center gap-2 mb-1">
             <ArrowRight size={12} className={color} />
-            <span className="text-xs font-bold text-gray-300">Channel & Timing (전달)</span>
+            <span className="text-xs font-bold text-gray-300">채널 및 타이밍 (전달)</span>
         </div>
         <p className="text-sm text-gray-400 pl-5 leading-relaxed">{channel}</p>
       </div>

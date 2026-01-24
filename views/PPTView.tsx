@@ -63,7 +63,7 @@ const PPTView: React.FC = () => {
 
         {/* Slide Footer */}
         <div className="p-4 bg-gray-200 text-gray-500 text-sm flex justify-between">
-          <span>Antigravity 분석 보고서</span>
+          <span>Google AI Studio 분석 보고서</span>
           <span>{currentSlide + 1} / {PPT_SLIDES.length}</span>
         </div>
       </div>

@@ -1,15 +1,22 @@
+
 import React, { useState } from 'react';
+import { TrendingUp, DollarSign, Timer, AlertOctagon, Filter, Smartphone, Tv } from 'lucide-react';
 import Sidebar from './components/Sidebar';
 import { AnalysisPhase } from './types';
 import ExecutiveView from './views/ExecutiveView';
 import StrategyView from './views/StrategyView';
 import CompetitorView from './views/CompetitorView';
+import RecommendationView from './views/RecommendationView';
 import PythonCodeView from './views/PythonCodeView';
 import DataSourcesView from './views/DataSourcesView';
 import MarketChart from './components/charts/MarketChart';
 import ContentRadar from './components/charts/ContentRadar';
 import ChurnChart from './components/charts/ChurnChart';
 import RFMScatterChart from './components/charts/RFMScatterChart';
+import DiscoveryChart from './components/charts/DiscoveryChart';
+import ConversionFunnelChart from './components/charts/ConversionFunnelChart';
+import HookedChart from './components/charts/HookedChart';
+import CrossDeviceChart from './components/charts/CrossDeviceChart';
 
 const App: React.FC = () => {
   const [currentPhase, setCurrentPhase] = useState<AnalysisPhase>(AnalysisPhase.EXECUTIVE);
@@ -159,7 +166,7 @@ const App: React.FC = () => {
         return (
            <div className="space-y-6 animate-fade-in">
              <h2 className="text-3xl font-bold text-white">사용자 행동 분석 (RFM & Binge)</h2>
-             <p className="text-gray-400">데이터로 증명된 "빈지 엔진(Binge Engine)"의 락인 효과.</p>
+             <p className="text-gray-400">데이터로 증명된 "빈지 엔진(Binge Engine)"의 락인 효과 및 디바이스 사용 패턴.</p>
              <div className="bg-[#1f1f1f] p-8 rounded-xl border border-gray-800">
                <div className="flex justify-between items-end mb-8">
                  <div>
@@ -195,7 +202,103 @@ const App: React.FC = () => {
              </div>
 
              <RFMScatterChart />
+
+             {/* Time to Discovery */}
+             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2">
+                   <DiscoveryChart />
+                </div>
+                <div className="lg:col-span-1 flex flex-col gap-4">
+                   <div className="bg-[#1f1f1f] p-6 rounded-xl border border-gray-800 flex-1">
+                      <div className="flex items-center gap-2 mb-4">
+                          <Timer className="text-yellow-500" />
+                          <h3 className="text-lg font-bold text-white">결정 피로 (Decision Fatigue)</h3>
+                      </div>
+                      <p className="text-sm text-gray-400 mb-6 leading-relaxed">
+                          "넷플릭스 증후군: 무엇을 볼지 고르다 지쳐 잠이 든다."<br/><br/>
+                          데이터 분석 결과, 탐색 시간이 <strong>10분</strong>을 초과하면 시청 전환율이 50% 미만으로 급락하며, <strong>20분</strong> 경과 시 75%의 유저가 앱을 종료(Churn from Session)합니다.
+                      </p>
+                      <div className="bg-red-900/20 p-4 rounded-lg border border-red-900/50">
+                          <div className="flex items-center gap-2 mb-2">
+                             <AlertOctagon size={16} className="text-red-500" />
+                             <span className="text-red-400 font-bold text-xs">WARNING</span>
+                          </div>
+                          <p className="text-xs text-gray-300">
+                             헤비 유저(Heavy User)일수록 볼 콘텐츠가 고갈되어 탐색 시간이 길어지는 <strong>'풍요의 역설'</strong> 현상이 관측됩니다.
+                          </p>
+                      </div>
+                   </div>
+                </div>
+             </div>
              
+             {/* Funnel & Hooked Analysis */}
+             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <ConversionFunnelChart />
+                <div className="bg-[#1f1f1f] p-6 rounded-xl border border-gray-800 flex flex-col justify-center">
+                    <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <Filter className="text-blue-500" size={20} />
+                        퍼널 이탈 분석 (Drop-off Analysis)
+                    </h3>
+                    <ul className="space-y-4">
+                        <li className="flex justify-between items-center border-b border-gray-800 pb-2">
+                            <div>
+                                <span className="block text-gray-300 text-sm font-bold">탐색 실패 (Click Drop-off)</span>
+                                <span className="text-xs text-gray-500">Impression → Click</span>
+                            </div>
+                            <div className="text-right">
+                                <span className="block text-red-500 font-bold">-55%</span>
+                                <span className="text-xs text-gray-600">가장 큰 이탈 구간</span>
+                            </div>
+                        </li>
+                        <li className="flex justify-between items-center border-b border-gray-800 pb-2">
+                            <div>
+                                <span className="block text-gray-300 text-sm font-bold">1화의 장벽 (Hook Fail)</span>
+                                <span className="text-xs text-gray-500">Play → Ep1 Complete</span>
+                            </div>
+                            <div className="text-right">
+                                <span className="block text-yellow-500 font-bold">-38%</span>
+                                <span className="text-xs text-gray-600">초반 몰입 실패</span>
+                            </div>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <div>
+                                <span className="block text-gray-300 text-sm font-bold">정주행 안착 (Binge Success)</span>
+                                <span className="text-xs text-gray-500">Ep1 Complete → Season Finish</span>
+                            </div>
+                            <div className="text-right">
+                                <span className="block text-green-500 font-bold">66%</span>
+                                <span className="text-xs text-gray-600">높은 유지율</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <div className="mt-4 pt-4 border-t border-gray-800">
+                        <p className="text-xs text-gray-400">
+                            <strong>Insight:</strong> 일단 1화를 완주시키면(Hooked), 3명 중 2명은 시즌 전체를 시청합니다. 마케팅 리소스를 '1화 재생 유도'에 집중해야 합니다.
+                        </p>
+                    </div>
+                </div>
+             </div>
+
+             {/* Hooked & Device Crossover */}
+             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <HookedChart />
+                <div className="space-y-6">
+                    <CrossDeviceChart />
+                    <div className="bg-gray-900/50 p-4 rounded-lg border border-gray-800 flex items-start gap-4">
+                        <div className="bg-blue-900/30 p-2 rounded-lg text-blue-400">
+                            <Smartphone size={20} />
+                        </div>
+                        <div>
+                            <h4 className="text-white font-bold text-sm mb-1">생활 밀착형 시청 패턴</h4>
+                            <p className="text-xs text-gray-400 leading-relaxed">
+                                출퇴근 시간에는 <strong>모바일</strong>로 숏폼처럼 소비하고, 귀가 후 <strong>TV</strong>로 이어보는(Seamless) 패턴이 뚜렷합니다. 
+                                넷플릭스는 단순한 앱이 아니라 사용자의 <strong>'라이프스타일'</strong> 그 자체입니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+             </div>
+
              <div className="bg-blue-900/20 p-6 rounded-lg border border-blue-900/50">
                <h4 className="text-blue-400 font-bold mb-2">🔎 행동 경제학적 분석</h4>
                <p className="text-gray-300 text-sm">
@@ -211,6 +314,76 @@ const App: React.FC = () => {
              <h2 className="text-3xl font-bold text-white">이탈 분석: 14일의 임계점</h2>
              <p className="text-gray-400">구독 취소를 유발하는 "RFM Recency 위험 구간" 정밀 분석.</p>
              <ChurnChart />
+             
+             {/* New Subsection: Cost of Retention vs Acquisition */}
+             <div className="bg-[#1f1f1f] p-6 rounded-xl border border-gray-800 mt-6">
+                <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
+                  <span className="bg-green-500 w-2 h-6 rounded-sm"></span>
+                  ROI 분석: 획득 비용(CAC) vs 유지 비용(Retention Cost)
+                </h3>
+                
+                <div className="space-y-6">
+                  <div className="relative">
+                    <div className="flex justify-between mb-2 text-sm">
+                      <span className="text-gray-400 font-medium">신규 고객 획득 (Acquisition)</span>
+                      <span className="text-white font-bold text-lg">$45.00</span>
+                    </div>
+                    <div className="overflow-hidden h-3 mb-2 text-xs flex rounded bg-gray-800">
+                      <div style={{ width: "100%" }} className="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-red-600"></div>
+                    </div>
+                    <p className="text-xs text-gray-500 text-right">마케팅, 프로모션, 무료 체험 비용 포함</p>
+                  </div>
+
+                  <div className="relative">
+                    <div className="flex justify-between mb-2 text-sm">
+                      <span className="text-gray-400 font-medium">이탈 유저 재획득 (Win-back)</span>
+                      <span className="text-white font-bold text-lg">$22.50</span>
+                    </div>
+                    <div className="overflow-hidden h-3 mb-2 text-xs flex rounded bg-gray-800">
+                      <div style={{ width: "50%" }} className="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-yellow-500"></div>
+                    </div>
+                    <p className="text-xs text-gray-500 text-right">타겟팅 메일, 할인 오퍼 등 재관여 비용</p>
+                  </div>
+
+                  <div className="relative">
+                    <div className="flex justify-between mb-2 text-sm">
+                      <span className="text-gray-400 font-medium">기존 유저 유지 (Retention)</span>
+                      <span className="text-white font-bold text-lg">$5.00</span>
+                    </div>
+                    <div className="overflow-hidden h-3 mb-2 text-xs flex rounded bg-gray-800">
+                      <div style={{ width: "11%" }} className="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-green-500"></div>
+                    </div>
+                    <p className="text-xs text-gray-500 text-right">알고리즘 추천, 서버 운영비, 콘텐츠 개인화 비용</p>
+                  </div>
+                </div>
+
+                <div className="mt-8 pt-6 border-t border-gray-800 grid grid-cols-1 md:grid-cols-2 gap-6">
+                   <div className="bg-black/20 p-4 rounded-lg flex items-start gap-4">
+                      <div className="bg-green-500/20 p-2 rounded-full text-green-500">
+                         <TrendingUp size={20} />
+                      </div>
+                      <div>
+                         <h4 className="text-green-500 font-bold text-sm mb-1">9배의 비용 효율</h4>
+                         <p className="text-xs text-gray-400 leading-relaxed">
+                           기존 유저를 유지하는 것이 신규 유치를 하는 것보다 <strong>9배 더 저렴</strong>합니다. 
+                           이탈 방어 시스템 구축이 가장 확실한 수익성 개선 전략입니다.
+                         </p>
+                      </div>
+                   </div>
+                   <div className="bg-black/20 p-4 rounded-lg flex items-start gap-4">
+                      <div className="bg-blue-500/20 p-2 rounded-full text-blue-500">
+                         <DollarSign size={20} />
+                      </div>
+                      <div>
+                         <h4 className="text-blue-500 font-bold text-sm mb-1">이익 마진의 비밀</h4>
+                         <p className="text-xs text-gray-400 leading-relaxed">
+                           구독 3년 차 유저의 영업 이익률은 <strong>60%</strong>에 달합니다. 
+                           초기 획득 비용(CAC)이 모두 상각된 후, 순수익 구간에 진입하기 때문입니다.
+                         </p>
+                      </div>
+                   </div>
+                </div>
+             </div>
              
              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                 <div className="bg-red-900/20 border border-red-900/50 p-6 rounded-lg">
@@ -281,6 +454,8 @@ const App: React.FC = () => {
         return <StrategyView />;
       case AnalysisPhase.COMPETITOR:
         return <CompetitorView />;
+      case AnalysisPhase.RECOMMENDATION:
+        return <RecommendationView />;
       case AnalysisPhase.PYTHON_EXPORT:
         return <PythonCodeView />;
       case AnalysisPhase.DATA_SOURCES:

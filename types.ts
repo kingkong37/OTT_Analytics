@@ -1,3 +1,4 @@
+
 export interface ChartDataPoint {
   name: string;
   value: number;
@@ -20,6 +21,31 @@ export interface ScatterDataPoint {
   segment: 'Champions' | 'Potential Loyalist' | 'At Risk' | 'Hibernating';
 }
 
+export interface FunnelDataPoint {
+  stage: string;
+  users: number;
+  conversion: number; // Percentage from previous step
+  fill: string;
+}
+
+export interface ContentItem {
+  id: string;
+  title: string;
+  genre: string;
+  matchScore?: number;
+  tags: string[];
+  imageUrl?: string;
+  reason?: string;
+}
+
+export interface UserProfile {
+  id: string;
+  name: string;
+  avatar: string;
+  history: string[]; // List of ContentItem IDs
+  preferredGenres: string[];
+}
+
 export enum AnalysisPhase {
   EXECUTIVE = 'executive',
   MARKET = 'market',
@@ -28,6 +54,7 @@ export enum AnalysisPhase {
   CHURN = 'churn',
   STRATEGY = 'strategy',
   COMPETITOR = 'competitor',
+  RECOMMENDATION = 'recommendation',
   PYTHON_EXPORT = 'python_export',
   DATA_SOURCES = 'data_sources'
 }

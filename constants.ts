@@ -1,4 +1,5 @@
-import { ChartDataPoint, RadarDataPoint, ScatterDataPoint } from './types';
+
+import { ChartDataPoint, RadarDataPoint, ScatterDataPoint, ContentItem, UserProfile, FunnelDataPoint } from './types';
 
 // Market Growth Data (Derived from "Netflix CAGR 7.17% vs Disney 0.30%")
 export const MARKET_GROWTH_DATA: ChartDataPoint[] = [
@@ -52,6 +53,14 @@ export const COMPETITOR_TRENDS = {
     { year: '2022', Netflix: 31.6, DisneyPlus: 11.0, PrimeVideo: 19.5, Hulu: 10.7 },
     { year: '2023', Netflix: 33.7, DisneyPlus: 13.5, PrimeVideo: 21.0, Hulu: 11.2 },
     { year: '2024', Netflix: 38.5, DisneyPlus: 15.0, PrimeVideo: 23.0, Hulu: 12.0 }, // Est
+  ],
+  content_spend: [
+    { year: '2019', Netflix: 13.9, DisneyPlus: 1.0, PrimeVideo: 6.0, Hulu: 2.5 },
+    { year: '2020', Netflix: 11.8, DisneyPlus: 10.0, PrimeVideo: 7.0, Hulu: 3.0 },
+    { year: '2021', Netflix: 17.0, DisneyPlus: 15.0, PrimeVideo: 9.0, Hulu: 4.0 },
+    { year: '2022', Netflix: 16.8, DisneyPlus: 22.0, PrimeVideo: 12.0, Hulu: 4.5 }, // Disney Peak
+    { year: '2023', Netflix: 17.0, DisneyPlus: 20.0, PrimeVideo: 10.0, Hulu: 4.0 }, // Cost Cutting
+    { year: '2024', Netflix: 17.0, DisneyPlus: 18.0, PrimeVideo: 11.0, Hulu: 4.0 }, // Est
   ]
 };
 
@@ -70,6 +79,50 @@ export const WATCH_TIME_DATA: ChartDataPoint[] = [
   { name: '단편 영화', value: 25, label: '이탈 위험' },
   { name: '단기 시리즈', value: 45, label: '표준' },
   { name: '정주행 (시리즈)', value: 85, label: '충성 유저' },
+];
+
+// NEW: Time to Discovery vs Retention Data
+export const DISCOVERY_RATE_DATA: ChartDataPoint[] = [
+  { name: '1분', value: 92, value2: 2, label: '이상적' },
+  { name: '3분', value: 85, value2: 5, label: '양호' },
+  { name: '5분', value: 70, value2: 15, label: '주의' },
+  { name: '10분', value: 45, value2: 40, label: '위험 (피로감)' },
+  { name: '20분', value: 20, value2: 75, label: '이탈 확정' },
+  { name: '30분+', value: 5, value2: 90, label: '서비스 종료' },
+];
+
+// NEW: Content Conversion Funnel Data
+export const CONVERSION_FUNNEL_DATA: FunnelDataPoint[] = [
+  { stage: '홈 화면 노출', users: 10000, conversion: 100, fill: '#888' },
+  { stage: '상세 정보 클릭', users: 4500, conversion: 45, fill: '#60a5fa' },
+  { stage: '재생 시작', users: 2900, conversion: 64, fill: '#fbbf24' },
+  { stage: '1화 완주', users: 1800, conversion: 62, fill: '#f87171' },
+  { stage: '시즌 완주', users: 1200, conversion: 66, fill: '#e50914' },
+];
+
+// NEW: Hooked Index Data (Completion probability by episode)
+export const HOOKED_DATA: ChartDataPoint[] = [
+  { name: '1화', value: 35, label: '탐색' },
+  { name: '2화', value: 42, label: '관심' },
+  { name: '3화', value: 70, label: '몰입 (임계점)' }, // Key insight
+  { name: '4화', value: 78, label: '몰입' },
+  { name: '5화', value: 85, label: '몰입' },
+  { name: '6화', value: 91, label: '결말 임박' },
+  { name: '7화', value: 94, label: '결말 임박' },
+  { name: '8화', value: 98, label: '완주 확정' },
+];
+
+// NEW: Cross-Device Journey Data (Hourly traffic by device)
+export const CROSS_DEVICE_DATA: ChartDataPoint[] = [
+  { name: '06시', value: 10, value2: 2, label: '기상' },
+  { name: '08시', value: 85, value2: 5, label: '출근 (모바일)' },
+  { name: '10시', value: 30, value2: 8, label: '업무' },
+  { name: '12시', value: 65, value2: 15, label: '점심' },
+  { name: '14시', value: 35, value2: 10, label: '업무' },
+  { name: '18시', value: 90, value2: 20, label: '퇴근 (모바일)' },
+  { name: '20시', value: 40, value2: 85, label: '프라임 (TV)' },
+  { name: '22시', value: 55, value2: 95, label: '휴식 (TV)' },
+  { name: '24시', value: 70, value2: 30, label: '침대 (모바일)' },
 ];
 
 // Churn Data (Derived from "14-day cliff")
@@ -118,7 +171,7 @@ export const RFM_SCATTER_DATA: ScatterDataPoint[] = [
 
 export const PPT_SLIDES = [
   {
-    title: '경영진 요약 (Executive Summary)',
+    title: '핵심 인사이트 (Key Insights)',
     subtitle: 'RFM 모델 기반 시장 지배력 재해석',
     type: 'text',
     bullets: [
@@ -130,7 +183,7 @@ export const PPT_SLIDES = [
   },
   {
     title: '시장 성장성 분석',
-    subtitle: 'Growth Efficiency & Market Share',
+    subtitle: '성장 효율성 및 시장 점유율 (Growth Efficiency & Market Share)',
     type: 'chart',
     chartId: 'market',
     bullets: [
@@ -142,7 +195,7 @@ export const PPT_SLIDES = [
   },
   {
     title: '콘텐츠 전략 포트폴리오',
-    subtitle: 'Diversity Moat & Retention',
+    subtitle: '다양성 해자 및 리텐션 (Diversity Moat & Retention)',
     type: 'chart',
     chartId: 'content',
     bullets: [
@@ -154,7 +207,7 @@ export const PPT_SLIDES = [
   },
   {
     title: '이탈 리스크 관리',
-    subtitle: 'The 14-Day Cliff Analysis',
+    subtitle: '14일의 절벽 분석 (The 14-Day Cliff Analysis)',
     type: 'chart',
     chartId: 'churn',
     bullets: [
@@ -166,7 +219,7 @@ export const PPT_SLIDES = [
   },
   {
     title: '전략적 제안 (Strategic Intervention)',
-    subtitle: 'LTV Maximization & Churn Reduction',
+    subtitle: 'LTV 극대화 및 이탈 감소 (LTV Maximization & Churn Reduction)',
     type: 'text',
     bullets: [
       '절벽 방어: 10일 비활동 유저 대상 하이라이트 릴 푸시 (이탈률 -20%)',
@@ -174,5 +227,46 @@ export const PPT_SLIDES = [
       '루틴 형성: "K-콘텐츠 목요일" 등 요일별 공개로 습관 형성',
       'RFM 세그먼트별 차별화된 타겟팅으로 마케팅 예산 효율화'
     ]
+  }
+];
+
+// --- RECOMMENDATION ENGINE MOCK DATA ---
+
+export const CONTENT_LIBRARY: ContentItem[] = [
+  { id: 'c1', title: '오징어 게임', genre: 'K-드라마', tags: ['서바이벌', '스릴러', '사회'], imageUrl: '🟥' },
+  { id: 'c2', title: '기묘한 이야기', genre: 'SF', tags: ['레트로', '미스터리', '우정'], imageUrl: '🚲' },
+  { id: 'c3', title: '더 글로리', genre: 'K-드라마', tags: ['복수', '스릴러', '다크'], imageUrl: '🔥' },
+  { id: 'c4', title: '블랙 미러', genre: 'SF', tags: ['디스토피아', '테크', '옴니버스'], imageUrl: '📱' },
+  { id: 'c5', title: '브리저튼', genre: '로맨스', tags: ['시대극', '드라마', '사랑'], imageUrl: '👑' },
+  { id: 'c6', title: 'F1: 본능의 질주', genre: '다큐멘터리', tags: ['스포츠', '리얼리티', '스피드'], imageUrl: '🏎️' },
+  { id: 'c7', title: '피지컬: 100', genre: '리얼리티', tags: ['경쟁', '피트니스', '서바이벌'], imageUrl: '💪' },
+  { id: 'c8', title: '인셉션', genre: 'SF', tags: ['심리', '액션', '꿈'], imageUrl: '🌀' },
+  { id: 'c9', title: '킹덤', genre: 'K-드라마', tags: ['좀비', '사극', '호러'], imageUrl: '🧟' },
+  { id: 'c10', title: '우리의 지구', genre: '다큐멘터리', tags: ['자연', '동물', '힐링'], imageUrl: '🌍' },
+  { id: 'c11', title: '종이의 집', genre: '액션', tags: ['범죄', '스릴러', '스페인'], imageUrl: '💰' },
+  { id: 'c12', title: '웬즈데이', genre: '판타지', tags: ['하이틴', '미스터리', '다크'], imageUrl: '🕷️' },
+];
+
+export const MOCK_USER_PROFILES: UserProfile[] = [
+  {
+    id: 'u1',
+    name: 'K-드라마 매니아',
+    avatar: '👩‍🦰',
+    history: ['c1', 'c9'], // Watched Squid Game, Kingdom
+    preferredGenres: ['K-드라마', '스릴러']
+  },
+  {
+    id: 'u2',
+    name: 'SF 탐험가',
+    avatar: '👨‍🚀',
+    history: ['c2', 'c8'], // Watched Stranger Things, Inception
+    preferredGenres: ['SF', '미스터리']
+  },
+  {
+    id: 'u3',
+    name: '다큐 & 리얼리티',
+    avatar: '📹',
+    history: ['c6', 'c10'], // Watched F1, Our Planet
+    preferredGenres: ['다큐멘터리', '리얼리티']
   }
 ];

@@ -19,7 +19,7 @@ const ExecutiveView: React.FC = () => {
   return (
     <div className="space-y-8 animate-fade-in">
       <div>
-        <h2 className="text-3xl font-bold text-white mb-2">경영진 요약 (Executive Summary)</h2>
+        <h2 className="text-3xl font-bold text-white mb-2">핵심 인사이트 (Key Insights)</h2>
         <p className="text-gray-400 max-w-3xl">
           본 보고서는 <strong>RFM(Recency, Frequency, Monetary) 분석</strong> 모델을 적용하여 넷플릭스의 시장 지배력을 재해석했습니다. 단순 구독자 수가 아닌, <strong>CLV(고객 생애 가치)</strong>와 <strong>이탈 방어 효율성</strong> 측면에서 넷플릭스는 '참여 유도 공학'을 통해 경쟁사 대비 압도적인 마진율을 확보하고 있습니다.
         </p>

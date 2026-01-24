@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Leaf, Users, Globe, Accessibility, Sun, Recycle } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
@@ -40,28 +41,28 @@ const ESGView: React.FC = () => {
       {/* Top Metrics Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <MetricCard
-          title="Carbon Net Zero"
+          title="탄소 중립 (Carbon Net Zero)"
           value="-55%"
           desc="2020년 대비 2023년 제작 현장 탄소 배출량 감축 달성 (디젤 발전기 → 모바일 배터리 교체)."
           icon={Recycle}
           color="text-green-500"
         />
         <MetricCard
-          title="Representation"
+          title="다양성 대변 (Representation)"
           value="48.2%"
           desc="글로벌 오리지널 콘텐츠 내 여성 주연 비율 (업계 평균 34% 상회)."
           icon={Users}
           color="text-pink-500"
         />
          <MetricCard
-          title="Accessibility"
+          title="접근성 (Accessibility)"
           value="100%"
           desc="오리지널 콘텐츠 대상 청각 장애인용 자막(SDH) 및 음성 해설(AD) 제공률."
           icon={Accessibility}
           color="text-blue-500"
         />
          <MetricCard
-          title="Clean Power"
+          title="친환경 에너지 (Clean Power)"
           value="85%"
           desc="주요 스튜디오(US, UK, Canada) 재생 에너지 사용 비율 달성."
           icon={Sun}
@@ -74,7 +75,7 @@ const ESGView: React.FC = () => {
         <div className="bg-[#1f1f1f] p-6 rounded-xl border border-gray-800">
            <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
               <Leaf size={20} className="text-green-500" />
-              Environmental Impact: 탄소 발자국 감축
+              환경적 영향: 탄소 발자국 감축
            </h3>
            <div className="h-[300px] w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -95,7 +96,7 @@ const ESGView: React.FC = () => {
               </ResponsiveContainer>
            </div>
            <div className="mt-4 p-4 bg-gray-900 rounded border border-gray-800 text-sm text-gray-400">
-              <p><strong>💡 Green Production Initiative:</strong> 세트장 내 1회용 플라스틱 퇴출, LED 조명 전면 교체, 촬영장 이동 시 전기차(EV) 플릿 우선 배차를 통해 2030년까지 'Net Zero' 달성을 목표로 합니다.</p>
+              <p><strong>💡 친환경 제작 이니셔티브 (Green Production):</strong> 세트장 내 1회용 플라스틱 퇴출, LED 조명 전면 교체, 촬영장 이동 시 전기차(EV) 플릿 우선 배차를 통해 2030년까지 'Net Zero' 달성을 목표로 합니다.</p>
            </div>
         </div>
 
@@ -104,12 +105,12 @@ const ESGView: React.FC = () => {
            <div className="bg-[#1f1f1f] p-6 rounded-xl border border-gray-800">
               <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
                   <Globe size={20} className="text-blue-500" />
-                  Social Responsibility: 다양성 펀드
+                  사회적 책임: 다양성 펀드
               </h3>
               <ul className="space-y-4">
                   <li className="flex justify-between items-center border-b border-gray-800 pb-4">
                       <div>
-                          <p className="text-white font-bold text-sm">Creative Equity Fund</p>
+                          <p className="text-white font-bold text-sm">창작 평등 펀드 (Creative Equity Fund)</p>
                           <p className="text-gray-500 text-xs">차세대 창작자 발굴을 위한 투자 (5년)</p>
                       </div>
                       <div className="text-right">
@@ -119,7 +120,7 @@ const ESGView: React.FC = () => {
                   </li>
                   <li className="flex justify-between items-center pb-2">
                       <div>
-                          <p className="text-white font-bold text-sm">Global Local Content</p>
+                          <p className="text-white font-bold text-sm">글로벌 로컬 콘텐츠 (Global Local Content)</p>
                           <p className="text-gray-500 text-xs">비영어권(Non-English) 콘텐츠 투자 비중</p>
                       </div>
                       <div className="text-right">
